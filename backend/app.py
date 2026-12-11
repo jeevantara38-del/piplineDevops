@@ -100,26 +100,30 @@ def trigger_error():
 def metrics():
     return Response(generate_latest(), mimetype=CONTENT_TYPE_LATEST)
 
-
 @app.route("/", defaults={"path": ""})
 @app.route("/<path:path>")
 def serve_frontend(path):
-    if STATIC_DIR.exists():
-        target = STATIC_DIR / path
-        if path and target.is_file():
-            return send_from_directory(str(STATIC_DIR), path)
-        index_file = STATIC_DIR / "index.html"
-        if index_file.is_file():
-            return send_from_directory(str(STATIC_DIR), "index.html")
-    return jsonify(
-        {
+    import urllib.request
+    import urllib.error
+    target = f"http://127.0.0.1:4173/{path}"
+    if request.query_string:
+        target += f"?{request.query_string.decode()}"
+    try:
+        with urllib.request.urlopen(target, timeout=10) as resp:
+            return Response(
+                resp.read(),
+                status=resp.status,
+                content_type=resp.headers.get("Content-Type", "text/html"),
+            )
+    except urllib.error.HTTPError as err:
+        return Response(
+            err.read(),
+            status=err.code,
+            content_type=err.headers.get("Content-Type", "text/html"),
+        )
+    except Exception:
+        return jsonify({
             "service": "pipelineops-fullstack",
             "status": "running",
             "endpoints": ["/health", "/api/runs", "/api/items", "/api/error", "/metrics"],
-        }
-    ), 200
-
-
-if __name__ == "__main__":
-    port = int(os.getenv("PORT", "5000"))
-    app.run(host="0.0.0.0", port=port)
+        }), 200
