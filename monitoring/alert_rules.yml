@@ -1,0 +1,20 @@
+groups:
+  - name: pipelineops-alerts
+    rules:
+      - alert: ServiceDown
+        expr: up{job="pipelineops-app"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "PipelineOps service is down"
+          description: "Prometheus cannot scrape pipelineops-app:5000 for 15s."
+
+      - alert: HighErrorRate
+        expr: increase(http_requests_total{status=~"5.."}[1m]) > 0
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "HTTP 5xx errors detected"
+          description: "One or more HTTP 5xx responses recorded in the last minute."
