@@ -1,31 +1,26 @@
-# Stage 1: Build PipelineOps React/TanStack frontend (Node 20+)
-FROM node:20-alpine AS frontend-builder
-WORKDIR /frontend
-COPY frontend/package.json ./
-RUN npm install --legacy-peer-deps
-COPY frontend/ ./
-RUN npm run build
+FROM node:22-slim
 
-# Stage 2: Python/Flask runtime serving API + Prometheus metrics + built frontend
-FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PORT=5000
 
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
+
+COPY frontend/package.json ./frontend/
+RUN cd /app/frontend && npm install --legacy-peer-deps
+COPY frontend/ ./frontend/
+RUN cd /app/frontend && npm run build
+
 COPY backend/requirements.txt ./backend/
-RUN pip install --no-cache-dir -r backend/requirements.txt
-
+RUN pip3 install --break-system-packages --no-cache-dir -r /app/backend/requirements.txt
 COPY backend/ ./backend/
-# Copy built static assets if present
-COPY --from=frontend-builder /frontend/dist/client ./backend/static
-
-RUN adduser --disabled-password --gecos "" appuser && chown -R appuser:appuser /app
-USER appuser
 
 EXPOSE 5000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')" || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')" || exit 1
 
-CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-5000} --workers 2 backend.app:app"]
+CMD ["sh", "-c", "(cd /app/frontend && npx vite preview --host 127.0.0.1 --port 4173) & sleep 2 && exec gunicorn --bind 0.0.0.0:${PORT:-5000} --workers 2 backend.app:app"]
