@@ -1,7 +1,8 @@
 import os
 import time
-from pathlib import Path
-from flask import Flask, jsonify, request, Response, send_from_directory
+import urllib.error
+import urllib.request
+from flask import Flask, jsonify, request, Response
 from prometheus_client import (
     Counter,
     Histogram,
@@ -10,8 +11,7 @@ from prometheus_client import (
     CONTENT_TYPE_LATEST,
 )
 
-STATIC_DIR = Path(__file__).resolve().parent / "static"
-app = Flask(__name__, static_folder=str(STATIC_DIR), static_url_path="")
+app = Flask(__name__)
 
 ITEMS = [
     {"id": 1, "name": "Configure GitHub Actions CI", "done": True},
@@ -20,9 +20,33 @@ ITEMS = [
 ]
 
 RUNS = [
-    {"id": "128", "sha": "a3f9c21", "message": "feat: add /health endpoint", "branch": "main", "author": "jeevan", "status": "success", "duration": "2m 41s"},
-    {"id": "127", "sha": "9be1d04", "message": "test: break price calc on purpose", "branch": "demo/fail", "author": "jeevan", "status": "failed", "duration": "1m 02s"},
-    {"id": "126", "sha": "51ac7e8", "message": "chore: tag images with commit SHA", "branch": "main", "author": "priya", "status": "success", "duration": "2m 37s"},
+    {
+        "id": "128",
+        "sha": "a3f9c21",
+        "message": "feat: add /health endpoint",
+        "branch": "main",
+        "author": "jeevan",
+        "status": "success",
+        "duration": "2m 41s",
+    },
+    {
+        "id": "127",
+        "sha": "9be1d04",
+        "message": "test: break price calc on purpose",
+        "branch": "demo/fail",
+        "author": "jeevan",
+        "status": "failed",
+        "duration": "1m 02s",
+    },
+    {
+        "id": "126",
+        "sha": "51ac7e8",
+        "message": "chore: tag images with commit SHA",
+        "branch": "main",
+        "author": "priya",
+        "status": "success",
+        "duration": "2m 37s",
+    },
 ]
 
 REQUEST_COUNT = Counter(
@@ -85,14 +109,18 @@ def create_item():
     name = (data.get("name") or "").strip()
     if not name:
         return jsonify({"error": "Field 'name' is required"}), 400
-    item = {"id": len(ITEMS) + 1, "name": name, "done": bool(data.get("done", False))}
+    item = {
+        "id": len(ITEMS) + 1,
+        "name": name,
+        "done": bool(data.get("done", False)),
+    }
     ITEMS.append(item)
     return jsonify(item), 201
 
 
 @app.route("/api/error", methods=["GET"])
 def trigger_error():
-    """Intentional HTTP 500 endpoint for live Prometheus alert demonstration."""
+    """Intentional HTTP 500 endpoint for live Prometheus alert demo."""
     return jsonify({"error": "Simulated 500 error for monitoring alert demo"}), 500
 
 
@@ -100,11 +128,10 @@ def trigger_error():
 def metrics():
     return Response(generate_latest(), mimetype=CONTENT_TYPE_LATEST)
 
+
 @app.route("/", defaults={"path": ""})
 @app.route("/<path:path>")
 def serve_frontend(path):
-    import urllib.request
-    import urllib.error
     target = f"http://127.0.0.1:4173/{path}"
     if request.query_string:
         target += f"?{request.query_string.decode()}"
@@ -122,8 +149,21 @@ def serve_frontend(path):
             content_type=err.headers.get("Content-Type", "text/html"),
         )
     except Exception:
-        return jsonify({
-            "service": "pipelineops-fullstack",
-            "status": "running",
-            "endpoints": ["/health", "/api/runs", "/api/items", "/api/error", "/metrics"],
-        }), 200
+        return jsonify(
+            {
+                "service": "pipelineops-fullstack",
+                "status": "running",
+                "endpoints": [
+                    "/health",
+                    "/api/runs",
+                    "/api/items",
+                    "/api/error",
+                    "/metrics",
+                ],
+            }
+        ), 200
+
+
+if __name__ == "__main__":
+    port = int(os.getenv("PORT", "5000"))
+    app.run(host="0.0.0.0", port=port)
