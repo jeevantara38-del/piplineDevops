@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { usePipelineSim } from "@/hooks/use-pipeline-sim";
 import { findRunById, isAlertFiring, STAGES } from "@/lib/mock-data";
-import { CHECKLIST_STORAGE_KEY, Report } from "@/routes/report";
 import { Route as RunDetailRoute } from "@/routes/runs/$runId";
 
 describe("PipelineOps core behavior", () => {
@@ -42,28 +41,6 @@ describe("PipelineOps core behavior", () => {
     expect(isAlertFiring(5.0)).toBe(false);
     expect(isAlertFiring(5.1)).toBe(true);
     expect(isAlertFiring(22.4)).toBe(true);
-  });
-
-  it("persists the report checklist across reloads via localStorage", () => {
-    vi.useRealTimers();
-    const first = render(<Report />);
-
-    const checkboxes = first.getAllByRole("checkbox");
-    expect(checkboxes[0]).toBeDefined();
-    if (checkboxes[0]) {
-      act(() => {
-        checkboxes[0]?.click();
-      });
-      expect(checkboxes[0]).toHaveAttribute("data-state", "checked");
-    }
-
-    const saved = JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) ?? "[]");
-    expect(saved[0]).toBe(true);
-
-    first.unmount();
-    const second = render(<Report />);
-    const reloadedBoxes = second.getAllByRole("checkbox");
-    expect(reloadedBoxes[0]).toHaveAttribute("data-state", "checked");
   });
 
   it('shows "Run not found" for an unknown run id', () => {

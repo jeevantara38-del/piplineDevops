@@ -12,8 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DeploymentRouteImport } from './routes/deployment'
 import { Route as MonitoringRouteImport } from './routes/monitoring'
-import { Route as ReportRouteImport } from './routes/report'
-import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as RunsRouteImport } from './routes/runs'
 import { Route as StackRouteImport } from './routes/stack'
 import { Route as RunsIndexRouteImport } from './routes/runs/index'
@@ -32,16 +30,6 @@ const DeploymentRoute = DeploymentRouteImport.update({
 const MonitoringRoute = MonitoringRouteImport.update({
   id: '/monitoring',
   path: '/monitoring',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReportRoute = ReportRouteImport.update({
-  id: '/report',
-  path: '/report',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoadmapRoute = RoadmapRouteImport.update({
-  id: '/roadmap',
-  path: '/roadmap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RunsRoute = RunsRouteImport.update({
@@ -69,8 +57,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/deployment': typeof DeploymentRoute
   '/monitoring': typeof MonitoringRoute
-  '/report': typeof ReportRoute
-  '/roadmap': typeof RoadmapRoute
   '/runs': typeof RunsRouteWithChildren
   '/stack': typeof StackRoute
   '/runs/$runId': typeof RunsRunIdRoute
@@ -80,8 +66,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/deployment': typeof DeploymentRoute
   '/monitoring': typeof MonitoringRoute
-  '/report': typeof ReportRoute
-  '/roadmap': typeof RoadmapRoute
   '/stack': typeof StackRoute
   '/runs/$runId': typeof RunsRunIdRoute
   '/runs': typeof RunsIndexRoute
@@ -91,8 +75,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/deployment': typeof DeploymentRoute
   '/monitoring': typeof MonitoringRoute
-  '/report': typeof ReportRoute
-  '/roadmap': typeof RoadmapRoute
   '/runs': typeof RunsRouteWithChildren
   '/stack': typeof StackRoute
   '/runs/$runId': typeof RunsRunIdRoute
@@ -104,29 +86,17 @@ export interface FileRouteTypes {
     | '/'
     | '/deployment'
     | '/monitoring'
-    | '/report'
-    | '/roadmap'
     | '/runs'
     | '/stack'
     | '/runs/$runId'
     | '/runs/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/deployment'
-    | '/monitoring'
-    | '/report'
-    | '/roadmap'
-    | '/stack'
-    | '/runs/$runId'
-    | '/runs'
+  to: '/' | '/deployment' | '/monitoring' | '/stack' | '/runs/$runId' | '/runs'
   id:
     | '__root__'
     | '/'
     | '/deployment'
     | '/monitoring'
-    | '/report'
-    | '/roadmap'
     | '/runs'
     | '/stack'
     | '/runs/$runId'
@@ -137,8 +107,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DeploymentRoute: typeof DeploymentRoute
   MonitoringRoute: typeof MonitoringRoute
-  ReportRoute: typeof ReportRoute
-  RoadmapRoute: typeof RoadmapRoute
   RunsRoute: typeof RunsRouteWithChildren
   StackRoute: typeof StackRoute
 }
@@ -164,20 +132,6 @@ declare module '@tanstack/react-router' {
       path: '/monitoring'
       fullPath: '/monitoring'
       preLoaderRoute: typeof MonitoringRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/report': {
-      id: '/report'
-      path: '/report'
-      fullPath: '/report'
-      preLoaderRoute: typeof ReportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/roadmap': {
-      id: '/roadmap'
-      path: '/roadmap'
-      fullPath: '/roadmap'
-      preLoaderRoute: typeof RoadmapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/runs': {
@@ -227,8 +181,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DeploymentRoute: DeploymentRoute,
   MonitoringRoute: MonitoringRoute,
-  ReportRoute: ReportRoute,
-  RoadmapRoute: RoadmapRoute,
   RunsRoute: RunsRouteWithChildren,
   StackRoute: StackRoute,
 }

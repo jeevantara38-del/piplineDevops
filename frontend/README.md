@@ -2,7 +2,7 @@
 
 **PipelineOps** is a front-end-only interactive DevOps pipeline dashboard built with **TanStack Start**, **React 19**, **Tailwind CSS v4**, **Recharts**, and **shadcn/ui**. It demonstrates an end-to-end automated CI/CD workflow—from Git commit to containerized deployment and Prometheus/Grafana-style monitoring—in a dark terminal "control room" interface.
 
-> **Sample-data notice:** This application is 100% front-end only. No backend, database, or external auth is connected; all pipeline runs, metrics, logs, and deployments use realistic in-browser sample data (`src/lib/mock-data.ts`) and `localStorage` for checklist/roadmap persistence.
+> **Sample-data notice:** This application is 100% front-end only. No backend, database, or external auth is connected; all pipeline runs, metrics, logs, and deployments use realistic in-browser sample data (`src/lib/mock-data.ts`).
 
 ## Quick Start
 
@@ -25,8 +25,6 @@ Open `http://localhost:3000` (or the URL printed by Vite). Press **⌘K** / **Ct
 | `/deployment`  | **Deployment**    | Production/staging switcher, live health re-check, rollback confirmation modal, CPU/memory sparklines, 30-day uptime bar, linked deploy timeline  |
 | `/monitoring`  | **Monitoring**    | 1h/6h/24h range selector, 5 live metric charts (incl. Memory %), pause/resume, live log stream, `aria-live` alert banner & flashing chart borders |
 | `/stack`       | **Tech stack**    | Per-stage pipeline tool strip, sortable comparison table with detail view, copyable repository tree                                               |
-| `/roadmap`     | **Roadmap**       | Current-week highlight, overall gate progress bar, animated weekly bars, persistent checkable 8-step build plan                                   |
-| `/report`      | **Report & demo** | Circular progress ring, persistent submission checklist, Markdown copy, print-friendly report view                                                |
 
 ## Other Commands
 

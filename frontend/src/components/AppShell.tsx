@@ -6,8 +6,6 @@ import {
   Rocket,
   Activity,
   Layers,
-  CalendarRange,
-  FileText,
   Terminal,
   Menu,
   X,
@@ -31,8 +29,6 @@ export const NAV_ITEMS = [
   { to: "/deployment", label: "Deployment", icon: Rocket, shortcut: "G D" },
   { to: "/monitoring", label: "Monitoring", icon: Activity, shortcut: "G M" },
   { to: "/stack", label: "Tech stack", icon: Layers, shortcut: "G S" },
-  { to: "/roadmap", label: "Roadmap", icon: CalendarRange, shortcut: "G W" },
-  { to: "/report", label: "Report & demo", icon: FileText, shortcut: "G P" },
 ] as const;
 
 function isRouteActive(pathname: string, to: string) {
