@@ -145,7 +145,7 @@ function Runs() {
           </Button>
           {sim.overall && <StatusBadge status={sim.overall} />}
           {sim.states && (
-            <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground sm:ml-auto">
               <Clock className="size-3.5 text-primary" />
               Elapsed: <span className="text-foreground">{formatSec(sim.elapsedMs)}</span>
             </span>
@@ -154,7 +154,7 @@ function Runs() {
 
         {sim.states && (
           <>
-            <ol className="mt-5 grid gap-2 sm:grid-cols-4 lg:grid-cols-7">
+            <ol className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
               {STAGES.map((s, i) => {
                 const st = sim.states?.[i] ?? "queued";
                 const dur = sim.stageDurations[i];
@@ -325,7 +325,8 @@ function Runs() {
                   </span>
                   <div className="min-w-0">
                     <p className="truncate text-sm">{r.message}</p>
-                    <p className="font-mono text-xs text-muted-foreground">
+                    <p className="truncate font-mono text-xs text-muted-foreground">
+                      <span className="sm:hidden">#{r.id} · {r.duration} · </span>
                       {r.sha} · {r.branch} · {r.author}
                     </p>
                   </div>

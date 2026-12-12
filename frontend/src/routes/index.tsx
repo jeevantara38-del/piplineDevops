@@ -105,11 +105,11 @@ function Index() {
         <Panel title="In scope">
           <ul className="space-y-2 text-sm">
             <li className="flex gap-2">
-              <ListChecks className="size-4 text-success" />
+              <ListChecks className="mt-0.5 size-4 shrink-0 text-success" />
               One small app with unit tests
             </li>
             <li className="flex gap-2">
-              <ListChecks className="size-4 text-success" />
+              <ListChecks className="mt-0.5 size-4 shrink-0 text-success" />
               One CI/CD tool, registry, target
             </li>
           </ul>
@@ -119,7 +119,7 @@ function Index() {
             {["Multi-region deployment", "Security scanning", "Service mesh", "Autoscaling"].map(
               (x) => (
                 <li key={x} className="flex gap-2">
-                  <Ban className="size-4" />
+                  <Ban className="mt-0.5 size-4 shrink-0" />
                   {x}
                 </li>
               ),
@@ -135,7 +135,7 @@ function Index() {
               "Report + 10–15 min demo",
             ].map((x) => (
               <li key={x} className="flex gap-2">
-                <Package className="size-4 text-primary" />
+                <Package className="mt-0.5 size-4 shrink-0 text-primary" />
                 {x}
               </li>
             ))}

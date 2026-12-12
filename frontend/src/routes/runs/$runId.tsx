@@ -159,14 +159,41 @@ function RunDetail() {
                 What to do next · Failed at {failedStageName}
               </p>
               <p className="text-foreground">{fixAdvice}</p>
-              <p className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-                <BellRing className="size-3.5 text-destructive" />
+              <p className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                <BellRing className="size-3.5 shrink-0 text-destructive" />
                 Notified: @{run.author} and #devops-alerts (deployment skipped automatically)
               </p>
             </div>
           </div>
         </div>
       )}
+
+      {/* Compact horizontal stage jump pills on mobile/tablet */}
+      <nav aria-label="Stage navigation" className="mb-4 flex gap-1.5 overflow-x-auto pb-1 lg:hidden">
+        {STAGES.map((s, i) => {
+          const st = stageStatus(i);
+          const dot =
+            st === "success"
+              ? "bg-success"
+              : st === "failed"
+                ? "bg-destructive"
+                : st === "running"
+                  ? "bg-warning animate-pulse"
+                  : "bg-muted-foreground/40";
+          return (
+            <a
+              key={s}
+              href={`#stage-${i}`}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-border bg-card px-2.5 py-1.5 font-mono text-xs text-muted-foreground hover:border-primary/50 hover:text-foreground"
+            >
+              <span className={cn("size-2 shrink-0 rounded-full", dot)} />
+              <span>
+                {i + 1}. {s}
+              </span>
+            </a>
+          );
+        })}
+      </nav>
 
       <div className="grid gap-6 lg:grid-cols-[210px_minmax(0,1fr)]">
         {/* Sticky left stage index / progress rail */}
@@ -212,7 +239,7 @@ function RunDetail() {
             return (
               <div key={s} id={`stage-${i}`} className="scroll-mt-20">
                 <Panel>
-                  <div className="mb-3 flex items-center justify-between gap-2">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-sm">
                       {i + 1}. {s}
                       {dur !== undefined && dur !== null && (

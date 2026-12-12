@@ -132,8 +132,8 @@ function Deployment() {
       {/* Live health check + Rollback */}
       <Panel title="Health check & release control" className="mb-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-            <Server className="size-3.5 text-primary" />
+          <span className="inline-flex min-w-0 items-center gap-1.5 break-all font-mono text-xs text-muted-foreground">
+            <Server className="size-3.5 shrink-0 text-primary" />
             {env.url}/health · checked {checkedAt}
           </span>
           <div className="flex flex-wrap gap-2">
@@ -181,7 +181,7 @@ function Deployment() {
       {/* CPU/Memory Sparklines + 30-day Uptime Bar */}
       <div className="mb-6 grid gap-4 md:grid-cols-2">
         <Panel title="Resource sparklines (CPU & Memory)">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <p className="mb-1 font-mono text-xs text-muted-foreground">
                 CPU · <span className="text-foreground">{env.cpu[env.cpu.length - 1]}%</span>
@@ -270,16 +270,16 @@ function Deployment() {
                 )}
               />
               <div className="min-w-0">
-                <p className="font-mono text-sm">
-                  {d.tag}{" "}
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 font-mono text-sm">
+                  <span>{d.tag}</span>
                   <Link
                     to="/runs/$runId"
                     params={{ runId: d.runId }}
-                    className="ml-2 text-xs text-primary hover:underline"
+                    className="text-xs text-primary hover:underline"
                   >
                     deployed by run #{d.runId} →
                   </Link>
-                </p>
+                </div>
                 <p className="text-xs text-muted-foreground">
                   {d.by} · {d.when}
                 </p>

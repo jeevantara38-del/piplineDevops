@@ -15,17 +15,17 @@ const steps = [
 export function PipelineDiagram({ failureActive = false }: { failureActive?: boolean }) {
   return (
     <div>
-      <div className="stagger flex flex-wrap items-center gap-2">
+      <div className="stagger grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:flex xl:items-center xl:gap-1.5">
         {steps.map((s, i) => {
           const isFailedGate = failureActive && i === 2;
           const isSkipped = failureActive && i > 2;
           return (
-            <div key={s.label} className="flex items-center gap-2">
+            <div key={s.label} className="flex items-center gap-1.5 xl:min-w-0">
               <Link
                 to={s.to}
                 title={s.hint}
                 className={cn(
-                  "group rounded-sm border px-3 py-2 font-mono text-sm transition-all hover:-translate-y-0.5 hover:border-primary",
+                  "group flex w-full items-center justify-between gap-2 rounded-sm border px-3 py-2.5 font-mono text-xs transition-all hover:-translate-y-0.5 hover:border-primary sm:text-sm xl:w-auto xl:px-2.5 xl:py-2 xl:text-xs",
                   isFailedGate
                     ? "alert-flash border-destructive bg-destructive/15 text-destructive"
                     : isSkipped
@@ -38,11 +38,15 @@ export function PipelineDiagram({ failureActive = false }: { failureActive?: boo
                   !failureActive ? { animation: `pulse-step 4.8s ${i * 0.8}s infinite` } : undefined
                 }
               >
-                {s.label}
+                <span>{s.label}</span>
+                <span className="text-[10px] text-muted-foreground xl:hidden">0{i + 1}</span>
               </Link>
               {i < steps.length - 1 && (
                 <span
-                  className={cn("packet-track", isSkipped && "opacity-30")}
+                  className={cn(
+                    "packet-track hidden xl:inline-block xl:w-4 xl:shrink-0",
+                    isSkipped && "opacity-30",
+                  )}
                   style={{ "--d": `${i * 0.3}s` } as React.CSSProperties}
                 />
               )}

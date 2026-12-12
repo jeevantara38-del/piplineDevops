@@ -52,26 +52,34 @@ function Stack() {
 
       {/* Per-stage tool strip mirroring pipeline diagram */}
       <Panel title="Pipeline tool strip" className="mb-6">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:flex xl:items-stretch xl:gap-1.5">
           {stack.map(([stage, tool], i) => {
             const active = stage === selectedStage;
             return (
-              <div key={stage} className="flex items-center gap-2">
+              <div key={stage} className="flex items-center gap-1.5 xl:min-w-0 xl:flex-1">
                 <button
                   type="button"
                   onClick={() => setSelectedStage(stage ?? "")}
                   className={cn(
-                    "rounded-sm border px-3 py-2 text-left font-mono text-xs transition-all hover:-translate-y-0.5",
+                    "flex h-full w-full flex-col justify-center rounded-sm border px-3 py-2.5 text-left font-mono text-xs transition-all hover:-translate-y-0.5 xl:px-2.5 xl:py-2",
                     active
                       ? "border-primary bg-primary/15 text-primary shadow-[0_0_16px_-6px_var(--primary)]"
                       : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground",
                   )}
                 >
-                  <span className="block text-[10px] uppercase text-muted-foreground">{stage}</span>
-                  <span className="font-semibold text-foreground">{tool}</span>
+                  <span className="flex items-center justify-between gap-2 text-[10px] uppercase text-muted-foreground">
+                    <span>{stage}</span>
+                    <span className="opacity-70 xl:hidden">0{i + 1}</span>
+                  </span>
+                  <span className="mt-0.5 block break-words font-semibold text-foreground">
+                    {tool}
+                  </span>
                 </button>
                 {i < stack.length - 1 && (
-                  <span className="packet-track hidden sm:inline-block" aria-hidden="true" />
+                  <span
+                    className="packet-track hidden xl:inline-block xl:w-4 xl:shrink-0"
+                    aria-hidden="true"
+                  />
                 )}
               </div>
             );
@@ -80,8 +88,54 @@ function Stack() {
       </Panel>
 
       {/* Interactive sortable table */}
-      <Panel title="Tools per stage (click column to sort, click row for details)" className="mb-6">
-        <div className="overflow-x-auto">
+      <Panel title="Tools per stage (tap row for details)" className="mb-6">
+        {/* Mobile card list */}
+        <div className="space-y-2 md:hidden">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase text-muted-foreground">
+              Sort by {COLUMNS[sortCol]}
+            </span>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => toggleSort((sortCol + 1) % COLUMNS.length)}
+              className="h-7 px-2 font-mono text-xs"
+            >
+              <ArrowUpDown className="size-3" />
+              {COLUMNS[sortCol]} {sortAsc ? "↑" : "↓"}
+            </Button>
+          </div>
+          {sortedRows.map((row) => {
+            const isSelected = row[0] === selectedStage;
+            return (
+              <button
+                key={row[0]}
+                type="button"
+                onClick={() => setSelectedStage(row[0] ?? "")}
+                className={cn(
+                  "w-full rounded-sm border p-3 text-left transition-colors",
+                  isSelected
+                    ? "border-primary bg-primary/10"
+                    : "border-border bg-background hover:border-primary/40",
+                )}
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-1">
+                  <span className="font-mono text-xs font-semibold uppercase text-muted-foreground">
+                    {row[0]}
+                  </span>
+                  <span className="font-mono text-xs font-medium text-primary">{row[1]}</span>
+                </div>
+                <p className="mt-1.5 text-xs text-muted-foreground">{row[3]}</p>
+                <p className="mt-1 font-mono text-[11px] text-muted-foreground/80">
+                  Alt: {row[2]}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Desktop sortable table */}
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="font-mono text-xs uppercase text-muted-foreground">
               <tr>
@@ -152,7 +206,7 @@ function Stack() {
             {copied ? "Copied" : "Copy repo tree"}
           </Button>
         </div>
-        <pre className="overflow-x-auto rounded-sm bg-background p-4 font-mono text-sm leading-relaxed">
+        <pre className="overflow-x-auto rounded-sm bg-background p-3 font-mono text-xs leading-relaxed sm:p-4 sm:text-sm">
           {repoTree}
         </pre>
       </Panel>

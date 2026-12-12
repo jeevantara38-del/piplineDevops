@@ -86,7 +86,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pageTitle = currentLabel(path);
 
   return (
-    <div className="scanline grid-bg min-h-screen bg-background text-foreground md:grid md:grid-cols-[248px_minmax(0,1fr)]">
+    <div className="scanline grid-bg min-h-screen overflow-x-clip bg-background text-foreground md:grid md:grid-cols-[248px_minmax(0,1fr)]">
       {/* Scroll progress bar */}
       <div
         aria-hidden="true"
@@ -109,7 +109,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 rounded-sm border border-success/30 bg-success/10 px-1.5 py-0.5 font-mono text-[10px] text-success">
+          <span className="hidden items-center gap-1 rounded-sm border border-success/30 bg-success/10 px-1.5 py-0.5 font-mono text-[10px] text-success sm:inline-flex">
             <span className="inline-block size-1.5 animate-pulse rounded-full bg-success" />
             prod · healthy
           </span>
@@ -307,7 +307,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <main
           key={path}
-          className="page-enter mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-5 sm:py-8 md:px-10"
+          className="page-enter mx-auto w-full min-w-0 max-w-6xl flex-1 px-3.5 py-5 sm:px-5 sm:py-8 md:px-10"
         >
           {children}
         </main>

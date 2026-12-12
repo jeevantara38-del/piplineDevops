@@ -34,10 +34,12 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="mb-8 border-b border-border pb-6">
+    <header className="mb-6 border-b border-border pb-5 sm:mb-8 sm:pb-6">
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">{kicker}</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">{title}</h1>
-      {children && <div className="mt-3 max-w-3xl text-muted-foreground">{children}</div>}
+      <h1 className="mt-2 break-words text-2xl font-semibold tracking-tight sm:text-3xl">
+        {title}
+      </h1>
+      {children && <div className="mt-3 max-w-3xl text-sm text-muted-foreground sm:text-base">{children}</div>}
     </header>
   );
 }
@@ -54,7 +56,7 @@ export function Panel({
   return (
     <section
       className={cn(
-        "panel-fx rounded-md border border-border bg-card/90 p-5 backdrop-blur-sm",
+        "panel-fx min-w-0 rounded-md border border-border bg-card/90 p-4 backdrop-blur-sm sm:p-5",
         className,
       )}
     >

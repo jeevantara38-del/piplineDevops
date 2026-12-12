@@ -214,9 +214,11 @@ function Monitoring() {
       {/* Screen-reader live region for alerts */}
       <div aria-live="polite" role="status">
         {firing && (
-          <div className="alert-flash mb-6 flex items-center gap-2 rounded-sm border border-destructive/60 bg-destructive/10 p-3 font-mono text-sm text-destructive">
-            <BellRing className="size-4 shrink-0 animate-pulse" />
-            <span>ALERT FIRING · HighErrorRate · error rate {errNow.toFixed(1)}% &gt; 5%</span>
+          <div className="alert-flash mb-6 flex items-start gap-2 rounded-sm border border-destructive/60 bg-destructive/10 p-3 font-mono text-xs text-destructive sm:items-center sm:text-sm">
+            <BellRing className="mt-0.5 size-4 shrink-0 animate-pulse sm:mt-0" />
+            <span className="min-w-0 break-words">
+              ALERT FIRING · HighErrorRate · error rate {errNow.toFixed(1)}% &gt; 5%
+            </span>
           </div>
         )}
       </div>
@@ -232,7 +234,7 @@ function Monitoring() {
               c.offends && "alert-flash border-destructive",
             )}
           >
-            <div className="h-44">
+            <div className="h-44 min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
                   <XAxis
@@ -308,7 +310,7 @@ function Monitoring() {
               Clear
             </Button>
           </div>
-          <pre className="h-44 overflow-y-auto rounded-sm bg-background p-3 font-mono text-xs leading-relaxed">
+          <pre className="h-44 overflow-auto rounded-sm bg-background p-3 font-mono text-xs leading-relaxed">
             {logs.length === 0 ? (
               <span className="text-muted-foreground">Waiting for log events…</span>
             ) : (
